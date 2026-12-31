@@ -12,12 +12,13 @@ Start with the [final comparison](reports/round5/comparison.json), [evaluation f
 | [src/features](src/features/) | Build the base feature table and the Round 2 and Round 5 extensions. |
 | [src/training](src/training/) | Fit categorical mappings, train the anomaly detector and classifiers, perform chronological validation, and save model bundles. |
 | [src/evaluation](src/evaluation/) | Refit the reference method, score saved candidates, compare cycles, and regenerate the figures. |
-| [data/raw](data/raw/) | Original competition CSV files. |
-| [data/processed](data/processed/) | Three aligned Parquet datasets. Join extensions using TransactionID. |
+| `data/raw/` | Obtain the original competition CSV files locally. |
+| `data/processed/` | Regenerate three aligned Parquet datasets locally. Join extensions using TransactionID. |
 | [models/phase3](models/phase3/), [models/round2](models/round2/), [models/round5](models/round5/) | First training cycle, second cycle, and final cycle. Each directory contains a model bundle and its development validation report. |
 | [reports](reports/) | EDA, missingness profiles, feature coverage, holdout comparisons, and [PNG figures](reports/figures/). |
-| [tests](tests/) | Regression checks for historical features and the earlier API interface. |
-| [api.py](api.py), [examples](examples/), [models/legacy](models/legacy/) | The earlier FastAPI demonstration, its client, and its compatible model artifacts. |
+| [tests](tests/) | Regression checks for historical features. |
+| [examples](examples/), [models/legacy](models/legacy/) | Final inference example and earlier compatible model artifacts. |
+| [backend branch](../../tree/backend) | Earlier FastAPI service and API tests. |
 
 ## Data and time splits
 
@@ -55,7 +56,7 @@ Selection uses **mean average precision (AP)** across the two validation periods
 | Round 2, hybrid | 0.6245 | 0.9167 | 2,248 |
 | Round 5, engineered LightGBM | 0.6262 | 0.9158 | 2,243 |
 
-The Round 5 hybrid caught 2,249 frauds at the development review budget and achieved mean AP of 0.6242. The engineered classifier won the preselected AP criterion. All candidates are retained in the [Round 5 bundle](models/round5/models.joblib). Its dictionary contains the models, selected-model name, ordered feature lists, category mappings, and anomaly detector. [Validation details](models/round5/validation.json)
+The Round 5 hybrid caught 2,249 frauds at the development review budget and achieved mean AP of 0.6242. The engineered classifier won the preselected AP criterion. All candidates are retained in the [Round 5 bundle parts](models/round5/models.joblib.parts/). Its dictionary contains the models, selected-model name, ordered feature lists, category mappings, and anomaly detector. [Validation details](models/round5/validation.json)
 
 ![Average precision for the two chronological validation periods](reports/figures/development-folds.png)
 
@@ -79,7 +80,7 @@ The holdout had already been evaluated before Round 5. These numbers describe pe
 
 ## Run the project
 
-Run commands from the project root. The workspace includes a Python 3.14 virtual environment. For a fresh installation on Linux, create an environment and install the [pinned dependencies](requirements.txt).
+Run commands from the project root. For a fresh installation on Linux, create an environment and install the [pinned dependencies](requirements.txt).
 
 ```bash
 python3.14 -m venv .venv
@@ -88,17 +89,18 @@ python3.14 -m venv .venv
 
 ### Inspect saved results
 
-With the supplied model bundles and Parquet files, these commands score the previous and final selected models and run the regression tests. The comparison checks the transaction count, time boundary, matching validation periods and agreement with the saved Round 2 holdout metrics.
+After restoring the bundled models and regenerating the local Parquet files, these commands score the previous and final selected models and run the regression tests. The comparison checks the transaction count, time boundary, matching validation periods and agreement with the saved Round 2 holdout metrics.
 
 ```bash
+.venv/bin/python restore_models.py
 .venv/bin/python -m src.evaluation.compare
 .venv/bin/python -m pytest -q
 ```
 
-To regenerate the three PNG figures from the saved JSON reports, use a Python environment with Matplotlib. The workstation’s system Python includes it.
+To regenerate the three PNG figures from the saved JSON reports, use a Python environment with Matplotlib. 
 
 ```bash
-/usr/bin/python -m src.evaluation.figures
+.venv/bin/python -m src.evaluation.figures
 ```
 
 ### Rebuild from raw data
@@ -145,7 +147,7 @@ print(frame[["TransactionID"]].assign(risk_score=scores))
 
 ### Earlier FastAPI demo
 
-The preserved API serves the earlier 429-feature model under `models/legacy/`. Use the Python example above to reproduce final-cycle inference. Start the demo from the project root, open the interactive documentation at `http://127.0.0.1:8000/docs`, then run the client in a second terminal.
+The preserved API is in the [backend branch](../../tree/backend) and serves the earlier 429-feature model under `models/legacy/`. Check out that branch before running the commands below. Use the Python example above to reproduce final-cycle inference. Start the demo from the project root, open the interactive documentation at `http://127.0.0.1:8000/docs`, then run the client in a second terminal.
 
 ```bash
 .venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8000
@@ -154,3 +156,7 @@ The preserved API serves the earlier 429-feature model under `models/legacy/`. U
 ```
 
 The demo exposes health, ordered feature names, and prediction through `GET /`, `GET /features`, and `POST /predict`. Its historical threshold and evaluation report belong to the earlier experiment. Final-cycle evaluation uses the fixed review budget documented above.
+
+## Regenerate the synthetic showcase
+
+After restoring the model bundles, run `python generate_showcase.py` from the AI branch root. It generates `showcase-output/data.js` using deterministic fictional features and the original Round 5 model. The dashboard is in the frontend and frontend-deploy branches.
