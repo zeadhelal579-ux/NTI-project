@@ -1,0 +1,10 @@
+{
+  "card_email": {
+    "complete": 0.735072984048498,
+    "prior_coverage": 0.5960349849290479
+  },
+  "card_d10": {
+    "complete": 0.7537762048294782,
+    "prior_coverage": 0.4127027805059776
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "roc_auc": 0.8450489691763532,
+  "pr_auc": 0.26646411900384387,
+  "best_threshold": 0.1,
+  "best_f1": 0.311,
+  "precision_at_best": 0.2259,
+  "recall_at_best": 0.499,
+  "confusion_matrix_at_best": [
+    [
+      107094,
+      6950
+    ],
+    [
+      2036,
+      2028
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "holdout_rows": 118108,
+  "frauds": 4064,
+  "alert_rate": 0.01,
+  "reference_reported": {
+    "average_precision": 0.555,
+    "roc_auc": 0.9179,
+    "rounds": 193
+  },
+  "metrics": {
+    "phase3": {
+      "average_precision": 0.579174249253596,
+      "roc_auc": 0.9180871512552691,
+      "alerts": 1181,
+      "frauds_caught": 1083,
+      "frauds": 4064,
+      "recall_at_budget": 0.26648622047244097,
+      "precision_at_budget": 0.9170194750211685
+    },
+    "round2": {
+      "average_precision": 0.6071406620655837,
+      "roc_auc": 0.9245934022874719,
+      "alerts": 1181,
+      "frauds_caught": 1088,
+      "frauds": 4064,
+      "recall_at_budget": 0.2677165354330709,
+      "precision_at_budget": 0.9212531752751905
+    },
+    "round2_without_anomaly": {
+      "average_precision": 0.616608725547569,
+      "roc_auc": 0.9258380028139436,
+      "alerts": 1181,
+      "frauds_caught": 1096,
+      "frauds": 4064,
+      "recall_at_budget": 0.26968503937007876,
+      "precision_at_budget": 0.9280270956816258
+    },
+    "isolation_forest": {
+      "average_precision": 0.06382156025154015,
+      "roc_auc": 0.6858258917783355,
+      "alerts": 1181,
+      "frauds_caught": 3,
+      "frauds": 4064,
+      "recall_at_budget": 0.0007381889763779527,
+      "precision_at_budget": 0.002540220152413209
+    },
+    "reference_retrained": {
+      "average_precision": 0.5500249234028185,
+      "roc_auc": 0.9201690108659538,
+      "alerts": 1181,
+      "frauds_caught": 1034,
+      "frauds": 4064,
+      "recall_at_budget": 0.2544291338582677,
+      "precision_at_budget": 0.8755292125317528
+    }
+  }
+}

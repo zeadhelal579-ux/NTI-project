@@ -1,0 +1,129 @@
+{
+  "development_rows": 472432,
+  "detector_warmup_rows": 47243,
+  "supervised_refit_rows": 425189,
+  "rounds": 520,
+  "holdout_start_second": 12192900,
+  "alert_rate": 0.01,
+  "folds": [
+    {
+      "training_rows": 188973,
+      "validation_rows": 118108,
+      "validation_start_second": 5592304,
+      "validation_end_second": 8745772,
+      "metrics": {
+        "isolation_forest": {
+          "average_precision": 0.0610554882694527,
+          "roc_auc": 0.6595442735425081,
+          "alerts": 1181,
+          "frauds_caught": 96,
+          "frauds": 4430,
+          "recall_at_budget": 0.02167042889390519,
+          "precision_at_budget": 0.08128704487722269
+        },
+        "raw_lightgbm": {
+          "average_precision": 0.5962151464706512,
+          "roc_auc": 0.8972130788254353,
+          "alerts": 1181,
+          "frauds_caught": 1134,
+          "frauds": 4430,
+          "recall_at_budget": 0.25598194130925506,
+          "precision_at_budget": 0.9602032176121931
+        },
+        "engineered_lightgbm": {
+          "average_precision": 0.6066879771061192,
+          "roc_auc": 0.905321206066305,
+          "alerts": 1181,
+          "frauds_caught": 1142,
+          "frauds": 4430,
+          "recall_at_budget": 0.25778781038374715,
+          "precision_at_budget": 0.9669771380186283
+        },
+        "hybrid_lightgbm": {
+          "average_precision": 0.6106475607452908,
+          "roc_auc": 0.9043742499159142,
+          "alerts": 1181,
+          "frauds_caught": 1149,
+          "frauds": 4430,
+          "recall_at_budget": 0.25936794582392775,
+          "precision_at_budget": 0.9729043183742591
+        }
+      }
+    },
+    {
+      "training_rows": 307081,
+      "validation_rows": 118108,
+      "validation_start_second": 8745798,
+      "validation_end_second": 12192842,
+      "metrics": {
+        "isolation_forest": {
+          "average_precision": 0.08264769705249629,
+          "roc_auc": 0.7112970274526071,
+          "alerts": 1181,
+          "frauds_caught": 109,
+          "frauds": 4611,
+          "recall_at_budget": 0.023639123834309262,
+          "precision_at_budget": 0.09229466553767993
+        },
+        "raw_lightgbm": {
+          "average_precision": 0.6180033385643815,
+          "roc_auc": 0.9216647556810907,
+          "alerts": 1181,
+          "frauds_caught": 1090,
+          "frauds": 4611,
+          "recall_at_budget": 0.2363912383430926,
+          "precision_at_budget": 0.9229466553767993
+        },
+        "engineered_lightgbm": {
+          "average_precision": 0.6310692305316061,
+          "roc_auc": 0.9281660142724694,
+          "alerts": 1181,
+          "frauds_caught": 1100,
+          "frauds": 4611,
+          "recall_at_budget": 0.2385599653003687,
+          "precision_at_budget": 0.9314140558848434
+        },
+        "hybrid_lightgbm": {
+          "average_precision": 0.6384134236412312,
+          "roc_auc": 0.9289586600231855,
+          "alerts": 1181,
+          "frauds_caught": 1099,
+          "frauds": 4611,
+          "recall_at_budget": 0.23834309260464107,
+          "precision_at_budget": 0.930567315834039
+        }
+      }
+    }
+  ],
+  "summary": {
+    "raw_lightgbm": {
+      "mean_average_precision": 0.6071092425175164,
+      "mean_roc_auc": 0.9094389172532631,
+      "alerts": 2362,
+      "frauds_caught": 2224,
+      "frauds": 9041
+    },
+    "engineered_lightgbm": {
+      "mean_average_precision": 0.6188786038188627,
+      "mean_roc_auc": 0.9167436101693871,
+      "alerts": 2362,
+      "frauds_caught": 2242,
+      "frauds": 9041
+    },
+    "hybrid_lightgbm": {
+      "mean_average_precision": 0.6245304921932611,
+      "mean_roc_auc": 0.9166664549695498,
+      "alerts": 2362,
+      "frauds_caught": 2248,
+      "frauds": 9041
+    },
+    "isolation_forest": {
+      "mean_average_precision": 0.07185159266097449,
+      "mean_roc_auc": 0.6854206504975576,
+      "alerts": 2362,
+      "frauds_caught": 205,
+      "frauds": 9041
+    }
+  },
+  "selected_model": "hybrid_lightgbm"
+}

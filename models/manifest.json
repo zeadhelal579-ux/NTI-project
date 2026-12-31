@@ -1,0 +1,17 @@
+[
+  {
+    "file": "models/phase3/models.joblib",
+    "parts": "models/phase3/models.joblib.parts",
+    "sha256": "fb7f1684a0391fbcfe2a44292256b740d2adc475c0d645f40eb59bed391c2a71"
+  },
+  {
+    "file": "models/round2/models.joblib",
+    "parts": "models/round2/models.joblib.parts",
+    "sha256": "fd1525f5ee77b9cf32fb1ec37c3ed694dd903b48a728a56c83d4ad4bd7327cba"
+  },
+  {
+    "file": "models/round5/models.joblib",
+    "parts": "models/round5/models.joblib.parts",
+    "sha256": "2ef3e349edd9c43a87b1b4907a3ec2979cf7a8c3e5924539b049f66268444f5e"
+  }
+]

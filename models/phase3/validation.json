@@ -1,0 +1,129 @@
+{
+  "development_rows": 472432,
+  "detector_warmup_rows": 47243,
+  "supervised_refit_rows": 425189,
+  "rounds": 200,
+  "holdout_start_second": 12192900,
+  "alert_rate": 0.01,
+  "folds": [
+    {
+      "training_rows": 188973,
+      "validation_rows": 118108,
+      "validation_start_second": 5592304,
+      "validation_end_second": 8745772,
+      "metrics": {
+        "isolation_forest": {
+          "average_precision": 0.0610554882694527,
+          "roc_auc": 0.6595442735425081,
+          "alerts": 1181,
+          "frauds_caught": 96,
+          "frauds": 4430,
+          "recall_at_budget": 0.02167042889390519,
+          "precision_at_budget": 0.08128704487722269
+        },
+        "raw_lightgbm": {
+          "average_precision": 0.5907951425283394,
+          "roc_auc": 0.9010947549088895,
+          "alerts": 1181,
+          "frauds_caught": 1137,
+          "frauds": 4430,
+          "recall_at_budget": 0.2566591422121896,
+          "precision_at_budget": 0.9627434377646062
+        },
+        "engineered_lightgbm": {
+          "average_precision": 0.5831769631216881,
+          "roc_auc": 0.8980203409678369,
+          "alerts": 1181,
+          "frauds_caught": 1132,
+          "frauds": 4430,
+          "recall_at_budget": 0.25553047404063206,
+          "precision_at_budget": 0.9585097375105842
+        },
+        "hybrid_lightgbm": {
+          "average_precision": 0.5780290329506208,
+          "roc_auc": 0.8946695324963859,
+          "alerts": 1181,
+          "frauds_caught": 1136,
+          "frauds": 4430,
+          "recall_at_budget": 0.2564334085778781,
+          "precision_at_budget": 0.9618966977138018
+        }
+      }
+    },
+    {
+      "training_rows": 307081,
+      "validation_rows": 118108,
+      "validation_start_second": 8745798,
+      "validation_end_second": 12192842,
+      "metrics": {
+        "isolation_forest": {
+          "average_precision": 0.08264769705249629,
+          "roc_auc": 0.7112970274526071,
+          "alerts": 1181,
+          "frauds_caught": 109,
+          "frauds": 4611,
+          "recall_at_budget": 0.023639123834309262,
+          "precision_at_budget": 0.09229466553767993
+        },
+        "raw_lightgbm": {
+          "average_precision": 0.614402758546233,
+          "roc_auc": 0.9260060321973664,
+          "alerts": 1181,
+          "frauds_caught": 1084,
+          "frauds": 4611,
+          "recall_at_budget": 0.23509000216872697,
+          "precision_at_budget": 0.9178662150719729
+        },
+        "engineered_lightgbm": {
+          "average_precision": 0.6084888003566561,
+          "roc_auc": 0.9239732956578626,
+          "alerts": 1181,
+          "frauds_caught": 1089,
+          "frauds": 4611,
+          "recall_at_budget": 0.236174365647365,
+          "precision_at_budget": 0.9220999153259949
+        },
+        "hybrid_lightgbm": {
+          "average_precision": 0.6031593560791195,
+          "roc_auc": 0.9242352332068994,
+          "alerts": 1181,
+          "frauds_caught": 1088,
+          "frauds": 4611,
+          "recall_at_budget": 0.2359574929516374,
+          "precision_at_budget": 0.9212531752751905
+        }
+      }
+    }
+  ],
+  "summary": {
+    "raw_lightgbm": {
+      "mean_average_precision": 0.6025989505372862,
+      "mean_roc_auc": 0.913550393553128,
+      "alerts": 2362,
+      "frauds_caught": 2221,
+      "frauds": 9041
+    },
+    "engineered_lightgbm": {
+      "mean_average_precision": 0.595832881739172,
+      "mean_roc_auc": 0.9109968183128497,
+      "alerts": 2362,
+      "frauds_caught": 2221,
+      "frauds": 9041
+    },
+    "hybrid_lightgbm": {
+      "mean_average_precision": 0.5905941945148702,
+      "mean_roc_auc": 0.9094523828516426,
+      "alerts": 2362,
+      "frauds_caught": 2224,
+      "frauds": 9041
+    },
+    "isolation_forest": {
+      "mean_average_precision": 0.07185159266097449,
+      "mean_roc_auc": 0.6854206504975576,
+      "alerts": 2362,
+      "frauds_caught": 205,
+      "frauds": 9041
+    }
+  },
+  "selected_model": "raw_lightgbm"
+}
